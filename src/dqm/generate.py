@@ -89,6 +89,15 @@ def name_mismatch(client_id, systems, rng, fake):
     return _change(record, system, client_id, "last_name", surname)
 
 
+def email_mismatch(client_id, systems, rng, fake):
+    system = rng.choice([SALESFORCE, AZURE_SQL])
+    record = systems[system][client_id]
+    first, last = fake.first_name(), fake.last_name()
+    number = rng.randrange(1_100)
+    email = f"{first}.{last}{number}@example.com".lower()
+    return _change(record, system, client_id, "email", email)
+
+
 def missing_email(client_id, systems, rng, fake):
     system = rng.choice([SALESFORCE, AZURE_SQL])
     return _change(systems[system][client_id], system, client_id, "email", "")
@@ -146,6 +155,7 @@ CLIENT_ERRORS = {
     "duplicate_client": (0.02, duplicate_client),
     "benign_email_case": (0.05, benign_email_case),
     "benign_name_whitespace": (0.05, benign_name_whitespace),
+    "email_mismatch": (0.03, email_mismatch),
 }
 
 # error type -> share of services affected
