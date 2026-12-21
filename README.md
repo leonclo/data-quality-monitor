@@ -24,8 +24,9 @@ generate (Python)  ->  Salesforce          -+
 Work in progress.
 
 - [x] Schemas and synthetic data generator with ground-truth labels
-- [ ] Salesforce load and extract
-- [ ] Azure SQL load and Synapse copy pipeline
+- [x] Salesforce load and extract
+- [x] Azure SQL load
+- [ ] Synapse copy pipeline
 - [ ] Reconciliation and validation
 - [ ] Synapse SQL views
 - [ ] Power BI model and dashboard
