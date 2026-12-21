@@ -7,7 +7,7 @@ name = "data-quality-monitor"
 version = "0.1.0"
 description = "Reconciles client records held in two systems and measures their data quality."
 requires-python = ">=3.11"
-dependencies = ["faker", "pandas", "python-dotenv", "simple-salesforce"]
+dependencies = ["faker", "mssql-python", "pandas", "python-dotenv", "simple-salesforce"]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]

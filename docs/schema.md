@@ -23,7 +23,7 @@ All data is synthetic. Email addresses use the reserved `example.com` domain.
 | `client_id` | VARCHAR(10), primary key | Format `C-0001`. |
 | `full_name` | NVARCHAR(100) | First and last name in one column. |
 | `email` | VARCHAR(255), nullable | |
-| `date_of_birth` | DATE | |
+| `date_of_birth` | DATE, nullable | |
 | `status` | VARCHAR(20) | `Active`, `Inactive`, `Closed`. |
 
 ## Azure SQL: `services`
