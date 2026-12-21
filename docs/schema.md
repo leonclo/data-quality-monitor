@@ -58,6 +58,7 @@ Each client receives at most one error, and each service at most one.
 | `dob_mismatch` | Date of birth shifted by a day, a month, or a year | Either system |
 | `name_mismatch` | Last name replaced with a different surname | Either system |
 | `missing_email` | Email blanked | Either system |
+| `email_mismatch` | Email replaced with a different address | Either system |
 | `missing_record` | Client removed from one system | Either system |
 | `duplicate_client` | Client copied under a second client ID | Either system |
 | `orphan_service` | Service points at a client ID that does not exist | Azure SQL |
