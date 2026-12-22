@@ -68,6 +68,13 @@ Salesforce, so there is no parent record to attach them to.
 That figure describes clean synthetic errors. Real data would be messier, and a measured
 precision and recall is what would show where the checks fall short.
 
+## Report
+
+One Power BI page over the Synapse views: the share of clients with no discrepancy, the
+discrepancies by check, the detail of each one, and the accuracy of each check.
+
+![Power BI report](docs/report.png)
+
 ## Run it
 
 Tests need no cloud accounts:
@@ -109,8 +116,8 @@ the `quality_monitor` database.
 - [x] Synapse copy pipeline
 - [x] Reconciliation checks and accuracy scoring, with tests and CI
 - [x] Services loaded into Salesforce
-- [ ] Synapse SQL views
-- [ ] Power BI report
+- [x] Synapse SQL views
+- [x] Power BI report
 
 ## Limits
 
@@ -118,3 +125,5 @@ the `quality_monitor` database.
 - Each run overwrites the files in the lake, so there is no history of earlier runs.
 - The Azure SQL loader signs in with a SQL login. A production pipeline would use a
   managed identity, as the Synapse pipeline here does.
+- The report connects with the workspace's SQL admin login. Beyond a demo it would use a
+  read-only login.
