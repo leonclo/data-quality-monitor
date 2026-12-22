@@ -33,7 +33,8 @@ def score(discrepancies, labels):
                 "recall": correct / len(labelled) if labelled else None,
             }
         )
-    return pd.DataFrame(rows)
+    # A check with nothing detected has no precision; store that as a null, not NaN.
+    return pd.DataFrame(rows).astype({"precision": "Float64", "recall": "Float64"})
 
 
 def main():
