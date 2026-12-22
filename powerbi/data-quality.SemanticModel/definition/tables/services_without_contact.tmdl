@@ -1,0 +1,57 @@
+table services_without_contact
+	lineageTag: 8e99de93-5b52-4154-bb6a-9c6b6fda06fb
+
+	column service_id
+		dataType: string
+		lineageTag: f2b035ca-5890-4e35-93da-cc347c269c5f
+		summarizeBy: none
+		sourceColumn: service_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_id
+		dataType: string
+		lineageTag: ae3b70a5-f8b0-47b6-a900-599988f6f835
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_type
+		dataType: string
+		lineageTag: cbce8d63-c91e-4ee7-9404-a2d4acd0914e
+		summarizeBy: none
+		sourceColumn: service_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 85b89e0a-7b4d-406a-b239-dc16a3bfe9e8
+		summarizeBy: none
+		sourceColumn: service_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column reason
+		dataType: string
+		lineageTag: f7ab21ae-6d45-47a9-887d-fc39608d596d
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition services_without_contact = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("leon-quality-monitor-ondemand.sql.azuresynapse.net", "quality_monitor"),
+				  #"Navigation 1" = Source{[Schema = "dbo", Item = "services_without_contact"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

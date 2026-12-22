@@ -1,0 +1,75 @@
+table client_quality
+	lineageTag: f595d8f7-9f0c-4ab1-a5ee-32b523bc76d3
+
+	measure Clients = COUNTROWS(client_quality)
+		formatString: 0
+		lineageTag: b28b2fd0-641c-4191-a5c7-539db44674ed
+
+	measure 'Clients With Discrepancy' = CALCULATE(COUNTROWS(client_quality), client_quality[discrepancies] > 0)
+		formatString: 0
+		lineageTag: 41e648a0-3d44-40d1-9fe5-befd9556311a
+
+	measure 'Data Quality %' = DIVIDE([Clients] - [Clients With Discrepancy], [Clients])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9cbe7de4-379f-4595-8ed2-8237ec2ed0ac
+
+	column client_id
+		dataType: string
+		lineageTag: 7a6f0dda-fa73-42ee-ad48-c99c651437f2
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: dd04abc9-c70f-4770-82f2-b5091f3df0f0
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 0bba0747-1625-4ad5-987a-340cb4302424
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_azure_sql
+		dataType: string
+		lineageTag: 9053e59a-3e4f-40ea-b47c-2b73fd23a812
+		summarizeBy: none
+		sourceColumn: in_azure_sql
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_salesforce
+		dataType: string
+		lineageTag: 343e9e64-53c4-4d64-9512-fa760fb2f265
+		summarizeBy: none
+		sourceColumn: in_salesforce
+
+		annotation SummarizationSetBy = Automatic
+
+	column discrepancies
+		dataType: int64
+		formatString: 0
+		lineageTag: 44ed2895-47d5-4c07-b404-98def976f2a1
+		summarizeBy: sum
+		sourceColumn: discrepancies
+
+		annotation SummarizationSetBy = Automatic
+
+	partition client_quality = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("leon-quality-monitor-ondemand.sql.azuresynapse.net", "quality_monitor"),
+				  #"Navigation 1" = Source{[Schema = "dbo", Item = "client_quality"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

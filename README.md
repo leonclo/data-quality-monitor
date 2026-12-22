@@ -71,7 +71,9 @@ precision and recall is what would show where the checks fall short.
 ## Report
 
 One Power BI page over the Synapse views: the share of clients with no discrepancy, the
-discrepancies by check, the detail of each one, and the accuracy of each check.
+discrepancies by check, the detail of each one, and the accuracy of each check. It is
+saved as a Power BI project in `powerbi/`, so the model and its measures are readable as
+text.
 
 ![Power BI report](docs/report.png)
 

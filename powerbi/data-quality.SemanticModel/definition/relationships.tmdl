@@ -1,0 +1,12 @@
+relationship AutoDetected_3940c1da-55f2-49ea-b51c-c47fa178f32f
+	fromColumn: discrepancies.check
+	toColumn: accuracy.check
+
+relationship AutoDetected_f165955d-68bd-4404-98e0-7267b0f18dd7
+	fromColumn: services_without_contact.client_id
+	toColumn: client_quality.client_id
+
+relationship 781c5da9-dbd5-6f90-7d2f-bf79f344fbeb
+	fromColumn: discrepancies.record_id
+	toColumn: client_quality.client_id
+

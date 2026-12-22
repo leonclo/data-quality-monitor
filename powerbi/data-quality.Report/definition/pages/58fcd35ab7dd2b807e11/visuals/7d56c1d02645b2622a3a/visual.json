@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "7d56c1d02645b2622a3a",
+  "position": {
+    "x": 40.350877192982459,
+    "y": 282.45614035087721,
+    "z": 0,
+    "height": 349.12280701754389,
+    "width": 966.66666666666674,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "discrepancies"
+                    }
+                  },
+                  "Property": "check"
+                }
+              },
+              "queryRef": "discrepancies.check",
+              "nativeQueryRef": "check",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "discrepancies"
+                    }
+                  },
+                  "Property": "Discrepancies"
+                }
+              },
+              "queryRef": "discrepancies.Discrepancies",
+              "nativeQueryRef": "Discrepancies"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "discrepancies"
+                  }
+                },
+                "Property": "Discrepancies"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "23D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "de0a6200100a9836618a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "discrepancies"
+              }
+            },
+            "Property": "check"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4bd34e824209e46650c9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "discrepancies"
+              }
+            },
+            "Property": "Discrepancies"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

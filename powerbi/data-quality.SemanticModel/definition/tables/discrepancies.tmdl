@@ -1,0 +1,66 @@
+table discrepancies
+	lineageTag: c3e2f213-3a77-4810-aee3-1412cfd03292
+
+	measure Discrepancies = COUNTROWS(discrepancies)
+		formatString: 0
+		lineageTag: ea3616a0-f779-41b7-a2a7-80e25fb5bc82
+
+	column check
+		dataType: string
+		lineageTag: 8ea77c86-6e8b-424d-86de-3a88f62452b4
+		summarizeBy: none
+		sourceColumn: check
+
+		annotation SummarizationSetBy = Automatic
+
+	column record_type
+		dataType: string
+		lineageTag: c5a12437-062b-46b4-8a92-89ee3b5babaa
+		summarizeBy: none
+		sourceColumn: record_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column record_id
+		dataType: string
+		lineageTag: 8593437b-7293-4a72-9245-9960e94a3a55
+		summarizeBy: none
+		sourceColumn: record_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column field
+		dataType: string
+		lineageTag: bd86e3c2-6aad-4a81-afdd-30453ec2d5df
+		summarizeBy: none
+		sourceColumn: field
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesforce_value
+		dataType: string
+		lineageTag: e8ec24ea-3f88-4c7b-89b0-63e800a874f0
+		summarizeBy: none
+		sourceColumn: salesforce_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column azure_sql_value
+		dataType: string
+		lineageTag: 7ff09dcc-41b6-4fab-9d97-6c3c42b59462
+		summarizeBy: none
+		sourceColumn: azure_sql_value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition discrepancies = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("leon-quality-monitor-ondemand.sql.azuresynapse.net", "quality_monitor"),
+				  #"Navigation 1" = Source{[Schema = "dbo", Item = "discrepancies"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

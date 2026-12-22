@@ -7,3 +7,7 @@ __pycache__/
 
 # Generated data is reproducible from the seed: python -m dqm.generate
 data/
+
+# Power BI: per-user settings and the cached copy of the data
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
