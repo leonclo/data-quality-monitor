@@ -1,4 +1,4 @@
-"""Load the generated contacts into Salesforce and extract them again.
+"""Load the generated contacts into Salesforce, and extract them to the data lake.
 
     python -m dqm.salesforce load
     python -m dqm.salesforce extract
@@ -14,8 +14,10 @@ import pandas as pd
 from dotenv import load_dotenv
 from simple_salesforce import Salesforce
 
+from dqm import lake
+
 GENERATED = Path("data/generated")
-RAW = Path("data/raw")
+LAKE_PATH = "raw/salesforce/contacts/contacts.parquet"
 CONTACT_FIELDS = ["Client_ID__c", "FirstName", "LastName", "Email", "Birthdate", "Status__c"]
 
 
@@ -65,9 +67,8 @@ def main():
             print(result["errors"])
     else:
         contacts = extract_contacts(sf)
-        RAW.mkdir(parents=True, exist_ok=True)
-        contacts.to_csv(RAW / "salesforce_contacts.csv", index=False)
-        print(f"{len(contacts)} contacts extracted")
+        lake.write_parquet(contacts, LAKE_PATH)
+        print(f"{len(contacts)} contacts extracted to {LAKE_PATH}")
 
 
 if __name__ == "__main__":

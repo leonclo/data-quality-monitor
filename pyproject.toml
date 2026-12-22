@@ -7,7 +7,16 @@ name = "data-quality-monitor"
 version = "0.1.0"
 description = "Reconciles client records held in two systems and measures their data quality."
 requires-python = ">=3.11"
-dependencies = ["faker", "mssql-python", "pandas", "python-dotenv", "simple-salesforce"]
+dependencies = [
+    "azure-identity",
+    "azure-storage-file-datalake",
+    "faker",
+    "mssql-python",
+    "pandas",
+    "pyarrow",
+    "python-dotenv",
+    "simple-salesforce",
+]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
