@@ -17,7 +17,6 @@ from simple_salesforce import Salesforce
 from dqm import lake
 
 GENERATED = Path("data/generated")
-LAKE_PATH = "raw/salesforce/contacts/contacts.parquet"
 CONTACT_FIELDS = ["Client_ID__c", "FirstName", "LastName", "Email", "Birthdate", "Status__c"]
 
 
@@ -67,8 +66,8 @@ def main():
             print(result["errors"])
     else:
         contacts = extract_contacts(sf)
-        lake.write_parquet(contacts, LAKE_PATH)
-        print(f"{len(contacts)} contacts extracted to {LAKE_PATH}")
+        lake.write_parquet(contacts, lake.CONTACTS)
+        print(f"{len(contacts)} contacts extracted to {lake.CONTACTS}")
 
 
 if __name__ == "__main__":

@@ -12,6 +12,13 @@ from azure.identity import DefaultAzureCredential
 from azure.storage.filedatalake import DataLakeServiceClient
 from dotenv import load_dotenv
 
+# Where each file lives. `raw` holds copies of the source systems, untouched;
+# `curated` holds what this project works out from them.
+CONTACTS = "raw/salesforce/contacts/contacts.parquet"
+CLIENTS = "raw/azure_sql/clients/clients.parquet"
+SERVICES = "raw/azure_sql/services/services.parquet"
+DISCREPANCIES = "curated/discrepancies/discrepancies.parquet"
+
 
 def _file(path):
     load_dotenv()
