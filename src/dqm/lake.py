@@ -18,6 +18,7 @@ CONTACTS = "raw/salesforce/contacts/contacts.parquet"
 CLIENTS = "raw/azure_sql/clients/clients.parquet"
 SERVICES = "raw/azure_sql/services/services.parquet"
 DISCREPANCIES = "curated/discrepancies/discrepancies.parquet"
+ACCURACY = "curated/accuracy/accuracy.parquet"
 
 
 def _file(path):
