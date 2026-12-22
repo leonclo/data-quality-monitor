@@ -1,4 +1,5 @@
-"""Load the generated contacts into Salesforce, and extract them to the data lake.
+"""Load the generated contacts and services into Salesforce, and extract the contacts
+to the data lake.
 
     python -m dqm.salesforce load
     python -m dqm.salesforce extract
@@ -17,6 +18,7 @@ from simple_salesforce import Salesforce
 from dqm import lake
 
 GENERATED = Path("data/generated")
+REJECTED = Path("data/rejected")
 CONTACT_FIELDS = ["Client_ID__c", "FirstName", "LastName", "Email", "Birthdate", "Status__c"]
 
 
@@ -42,6 +44,37 @@ def load_contacts(sf, contacts):
     return sf.bulk.Contact.upsert(records, "Client_ID__c")
 
 
+def load_services(sf, services):
+    """Upsert a DataFrame of services, matching existing records on Service_ID__c.
+
+    Each service names its parent by the contact's Client ID, and Salesforce finds the
+    contact. A service whose client is not in Salesforce is rejected.
+    """
+    records = [
+        {
+            "Service_ID__c": service.service_id,
+            "Name": service.service_id,
+            "Service_Type__c": service.service_type,
+            "Service_Date__c": service.service_date,
+            "Client__r": {"Client_ID__c": service.client_id},
+        }
+        for service in services.itertuples()
+    ]
+    return sf.bulk.Service__c.upsert(records, "Service_ID__c")
+
+
+def report(name, rows, results):
+    """Print how a load went, and save the rejected rows with Salesforce's reason for each."""
+    failed = [not result["success"] for result in results]
+    print(f"{name}: {len(rows) - sum(failed)} loaded, {sum(failed)} failed")
+    if any(failed):
+        errors = [result["errors"][0] for result in results if not result["success"]]
+        reasons = [f"{error['statusCode']}: {error['message']}" for error in errors]
+        REJECTED.mkdir(parents=True, exist_ok=True)
+        rows[failed].assign(error=reasons).to_csv(REJECTED / f"{name}.csv", index=False)
+        print(f"rejected rows saved to {REJECTED / name}.csv")
+
+
 def extract_contacts(sf):
     """Return every contact that has a Client ID, as a DataFrame of CONTACT_FIELDS."""
     soql = f"SELECT {','.join(CONTACT_FIELDS)} FROM contact WHERE Client_ID__c != null"
@@ -52,18 +85,17 @@ def extract_contacts(sf):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Load contacts into Salesforce or extract them.")
+    parser = argparse.ArgumentParser(description="Load records into Salesforce or extract them.")
     parser.add_argument("action", choices=["load", "extract"])
     args = parser.parse_args()
 
     sf = connect()
     if args.action == "load":
+        # Contacts first: a service can only be loaded once its parent contact exists.
         contacts = pd.read_csv(GENERATED / "salesforce_contacts.csv", dtype=str)
-        results = load_contacts(sf, contacts)
-        failed = [r for r in results if not r["success"]]
-        print(f"{len(results) - len(failed)} loaded, {len(failed)} failed")
-        for result in failed[:10]:
-            print(result["errors"])
+        report("contacts", contacts, load_contacts(sf, contacts))
+        services = pd.read_csv(GENERATED / "sql_services.csv", dtype=str)
+        report("services", services, load_services(sf, services))
     else:
         contacts = extract_contacts(sf)
         lake.write_parquet(contacts, lake.CONTACTS)

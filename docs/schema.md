@@ -1,7 +1,8 @@
 # Schemas
 
-Two systems hold overlapping client data. Salesforce is the client-facing system; the
-Azure SQL database is the service-delivery system. `client_id` is the shared key.
+Two systems hold overlapping client data. The Azure SQL database stands in for a legacy
+system, and Salesforce is the system its records are converted into. `client_id` is the
+shared key.
 
 All data is synthetic. Email addresses use the reserved `example.com` domain.
 
@@ -15,6 +16,18 @@ All data is synthetic. Email addresses use the reserved `example.com` domain.
 | `Email` | Email | Standard field. |
 | `Birthdate` | Date | Standard field. |
 | `Status__c` | Picklist | Custom field: `Active`, `Inactive`, `Closed`. |
+
+## Salesforce: `Service__c`
+
+A custom object. Each service belongs to one contact.
+
+| Field | Type | Notes |
+|---|---|---|
+| `Service_ID__c` | Text(10), External ID, Unique | Format `S-00001`. |
+| `Name` | Text | Standard field. Holds the service ID. |
+| `Service_Type__c` | Picklist, restricted | The six service types. |
+| `Service_Date__c` | Date | |
+| `Client__c` | Master-Detail(Contact) | The parent contact. A service cannot exist without one. |
 
 ## Azure SQL: `clients`
 
@@ -47,6 +60,18 @@ lack one, and it is what allows orphaned service records to exist.
 | `email` | `Email` | `clients.email` |
 | `date_of_birth` | `Birthdate` | `clients.date_of_birth` |
 | `status` | `Status__c` | `clients.status` |
+
+Services are loaded from Azure SQL into Salesforce:
+
+| Azure SQL | Salesforce | Rule |
+|---|---|---|
+| `services.service_id` | `Service__c.Service_ID__c`, `Service__c.Name` | Copied. The load is an upsert on this field. |
+| `services.client_id` | `Service__c.Client__c` | Matched to the contact whose `Client_ID__c` is the same. |
+| `services.service_type` | `Service__c.Service_Type__c` | Copied. Must be one of the picklist values. |
+| `services.service_date` | `Service__c.Service_Date__c` | Copied, as `YYYY-MM-DD`. |
+
+A service whose client has no contact in Salesforce is rejected by the load and written
+to `data/rejected/services.csv` with the reason Salesforce gave.
 
 ## Injected errors
 
