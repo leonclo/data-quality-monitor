@@ -61,6 +61,10 @@ On the generated data set of 100 clients and 500 services, 33 errors are injecte
 with 10 harmless formatting differences. The checks report all 33 and none of the 10. The
 test suite asserts this for two different random seeds.
 
+The Salesforce load accepts 483 of the 500 services and rejects 17. Five are orphans in
+the source. The other 12 belong to clients that exist in Azure SQL but have no contact in
+Salesforce, so there is no parent record to attach them to.
+
 That figure describes clean synthetic errors. Real data would be messier, and a measured
 precision and recall is what would show where the checks fall short.
 
@@ -104,7 +108,7 @@ the `quality_monitor` database.
 - [x] Salesforce contact load and extract
 - [x] Synapse copy pipeline
 - [x] Reconciliation checks and accuracy scoring, with tests and CI
-- [ ] Services loaded into Salesforce
+- [x] Services loaded into Salesforce
 - [ ] Synapse SQL views
 - [ ] Power BI report
 
