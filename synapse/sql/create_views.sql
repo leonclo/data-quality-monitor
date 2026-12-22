@@ -1,8 +1,8 @@
 -- Views over the data lake, for the Synapse serverless SQL pool ("Built-in").
 -- Power BI reads these views as if they were ordinary tables.
 --
--- Run each batch in order. Before running, replace <storage account> and <file system>
--- in the CREATE EXTERNAL DATA SOURCE statement with your own names.
+-- Run each batch in order. Before running, replace <password>, <storage account> and
+-- <file system> with your own values.
 
 -- Parquet stores text as UTF-8, so the database uses a UTF-8 collation.
 CREATE DATABASE quality_monitor COLLATE Latin1_General_100_BIN2_UTF8;
@@ -11,10 +11,22 @@ GO
 USE quality_monitor;
 GO
 
+-- The database reads the lake as the Synapse workspace's managed identity, so a report
+-- user needs access to the views only, not to the storage account. A master key must
+-- exist before a credential can be stored.
+CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<password>';
+GO
+
+CREATE DATABASE SCOPED CREDENTIAL workspace_identity
+WITH IDENTITY = 'Managed Identity';
+GO
+
 -- One place that says where the lake is. The views below give paths relative to it.
--- No credential is named, so each query runs as the signed-in user.
 CREATE EXTERNAL DATA SOURCE lake
-WITH (LOCATION = 'https://<storage account>.dfs.core.windows.net/<file system>');
+WITH (
+    LOCATION = 'https://<storage account>.dfs.core.windows.net/<file system>',
+    CREDENTIAL = workspace_identity
+);
 GO
 
 -- Raw copies of the two source systems ------------------------------------------------
