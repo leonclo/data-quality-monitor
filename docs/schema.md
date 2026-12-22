@@ -27,7 +27,7 @@ A custom object. Each service belongs to one contact.
 | `Name` | Text | Standard field. Holds the service ID. |
 | `Service_Type__c` | Picklist, restricted | The six service types. |
 | `Service_Date__c` | Date | |
-| `Client__c` | Master-Detail(Contact) | The parent contact. A service cannot exist without one. |
+| `Contact__c` | Master-Detail(Contact) | The parent contact. A service cannot exist without one. |
 
 ## Azure SQL: `clients`
 
@@ -66,7 +66,7 @@ Services are loaded from Azure SQL into Salesforce:
 | Azure SQL | Salesforce | Rule |
 |---|---|---|
 | `services.service_id` | `Service__c.Service_ID__c`, `Service__c.Name` | Copied. The load is an upsert on this field. |
-| `services.client_id` | `Service__c.Client__c` | Matched to the contact whose `Client_ID__c` is the same. |
+| `services.client_id` | `Service__c.Contact__c` | Matched to the contact whose `Client_ID__c` is the same. |
 | `services.service_type` | `Service__c.Service_Type__c` | Copied. Must be one of the picklist values. |
 | `services.service_date` | `Service__c.Service_Date__c` | Copied, as `YYYY-MM-DD`. |
 

@@ -56,7 +56,7 @@ def load_services(sf, services):
             "Name": service.service_id,
             "Service_Type__c": service.service_type,
             "Service_Date__c": service.service_date,
-            "Client__r": {"Client_ID__c": service.client_id},
+            "Contact__r": {"Client_ID__c": service.client_id},
         }
         for service in services.itertuples()
     ]
